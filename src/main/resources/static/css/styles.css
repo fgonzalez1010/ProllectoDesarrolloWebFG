@@ -1,0 +1,115 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #1a1a1a;
+    color: #fff;
+    text-align: center;
+}
+h1, h2, h3, h4 {
+    margin: 10px 0;
+}
+h1 {
+    color: #ff9800;
+}
+.game-container {
+    display: flex;
+    max-width: 800px;
+    margin: 20px auto;
+}
+.left-panel {
+    flex: 3;
+    background: #2a2a2a;
+    padding: 20px;
+    border-radius: 10px 0 0 10px;
+}
+.right-panel {
+    flex: 1;
+    background: #2a2a2a;
+    padding: 20px;
+    border-radius: 0 10px 10px 0;
+}
+#game-panel, #config-panel {
+    margin: 20px auto;
+}
+.grid, #config-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 60px);
+    gap: 0px;
+    margin: 10px auto;
+    width: 300px;
+    border-collapse: collapse;
+}
+.cell {
+    width: 60px;
+    height: 60px;
+    background: #fff;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    position: relative;
+}
+.path { background: #4CAF50; }
+#robot {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    transition: all 0.5s;
+    margin: 0;
+    padding: 0;
+    top: 5px;
+    left: 5px;
+}
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+.controls button {
+    width: 80px;
+    height: 80px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 24px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    transition: transform 0.2s, background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 5px;
+}
+.controls button:hover {
+    transform: scale(1.05);
+    background-color: #444;
+}
+.controls button:active {
+    transform: scale(0.95);
+}
+#forward { background-color: #3498db; color: white; }
+#left { background-color: #f1c40f; color: white; }
+#right { background-color: #e67e22; color: white; }
+#loop-start { background-color: #7f8c8d; color: white; }
+#execute { background-color: #2ecc71; color: white; }
+#reset { background-color: #e74c3c; color: white; }
+#clear, #clearGrid { background-color: #f39c12; color: white; }
+#saveTrack { background-color: #27ae60; color: white; }
+#config { background-color: #95a5a6; color: white; }
+.moves { margin: 10px 0; }
+#moves {
+    list-style-type: none;
+    padding: 0;
+    text-align: left;
+    max-height: 300px;
+    overflow-y: auto;
+    color: #ccc;
+}
+#message { color: #4CAF50; font-size: 18px; margin-top: 10px; }
+select {
+    background-color: #333;
+    color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 5px;
+}

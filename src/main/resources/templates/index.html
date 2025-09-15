@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Codifica con Guali</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <h1 style="color: #ff9800;">Codifica con Guali</h1>
+    
+    <div id="game-panel" class="game-container">
+        <div class="left-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3>Pista: <span th:text="${track.name}"></span></h3>
+            </div>
+            <div id="grid" th:attr="data-track=${trackPathJson}" class="grid"></div>
+            <img id="robot" th:src="@{/images/robot.png}" style="display: none;">
+            
+            <div class="controls">
+                <button id="forward">⬆️</button>
+                <button id="left">⬅️</button>
+                <button id="right">➡️</button>
+                <button id="loop-start">🔄</button>
+            </div>
+
+            <div class="controls">
+                <button id="execute">📡</button>
+                <button id="reset">🔄</button>
+                <button id="clear">🗑️</button>
+                <button id="config">⚙️</button>
+            </div>
+
+            <div id="message"></div>
+        </div>
+        <div class="right-panel">
+            <div class="moves">
+                <h4>Movimientos:</h4>
+                <ul id="moves"></ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="config-panel" style="display: none;">
+        <h3><a href="/">← Volver</a> | Configuración de Pista</h3>
+        <h4>Instrucciones: Haz clic en las celdas para diseñar la pista (verde)</h4>
+        <div id="config-grid"></div>
+        <div class="controls">
+            <button id="saveTrack">💾</button>
+            <button id="clearGrid">🗑️</button>
+        </div>
+    </div>
+
+    <script th:src="@{/js/app.js}"></script>
+</body>
+</html>
